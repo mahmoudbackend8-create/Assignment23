@@ -1,0 +1,1 @@
+export const PORT = process.env.Port as string
