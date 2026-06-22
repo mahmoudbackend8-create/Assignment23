@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { User } from './user';
+import { User } from './userService';
 
 describe('User', () => {
   let provider: User;

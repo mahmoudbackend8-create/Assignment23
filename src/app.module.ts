@@ -4,20 +4,51 @@ import { AppService } from './app.service';
 import { AuthController } from './Modules/Auth/Auth.Controller';
 import { AuthModules } from './Modules/Auth/Auth.module';
 import { UserController } from './Modules/user/user.controller';
-import { User } from './Modules/user/user';
+import { UserService } from './Modules/user/userService';
 import { UserModule } from './Modules/user/user.module';
 import { OrderModule } from './order/order.module';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { MongooseModule } from '@nestjs/mongoose';
+import { Connection } from 'mongoose';
+import { DB_URL_LOCAL } from './Config/ConfigService';
+import { JwtModule } from '@nestjs/jwt';
+import { User } from './Models/UserModel';
+import { SharedModules } from './Common/Modules/SharedModule';
+import { S3BucketService } from './Common/Services/S3BucketService';
 
 @Module({
   imports: [
+    SharedModules,
     AuthModules,
     UserModule,
     OrderModule,
-    ConfigModule.forRoot({ envFilePath: '.env.dev' }),
+    ConfigModule.forRoot({ envFilePath: ['.env.dev'], isGlobal: true }), //taking time
+    JwtModule.register({ global: true }),
+
+    MongooseModule.forRootAsync({
+      imports: [ConfigModule],
+      useFactory: async (configService: ConfigService) => ({
+        uri: configService.get<string>('DB_URL_LOCAL'),
+        onConnectionCreate: (connection: Connection) => {
+          connection.on('connected', () => console.log(' DB connected'));
+          connection.on('open', () => console.log(' DB open'));
+          connection.on('disconnected', () => console.log('DB disconnected'));
+          connection.on('reconnected', () => console.log('DB reconnected'));
+          connection.on('disconnecting', () =>
+            console.log(' DB disconnecting'),
+          );
+
+          return connection;
+        },
+      }),
+      inject: [ConfigService],
+    }),
+    /*
+    MongooseModule.forRoot(process.env.DB_URL_LOCAL as string,{ onConnectionCreate: (connection: Connection) => 
+     */
   ],
-  controllers: [AppController, UserController],
-  providers: [AppService, User],
+  controllers: [AppController],
+  providers: [AppService, S3BucketService],
   exports: [],
 })
 export class AppModule {}
