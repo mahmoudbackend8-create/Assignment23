@@ -15,6 +15,10 @@ import { JwtModule } from '@nestjs/jwt';
 import { User } from './Models/UserModel';
 import { SharedModules } from './Common/Modules/SharedModule';
 import { S3BucketService } from './Common/Services/S3BucketService';
+import { BrandModule } from './Modules/Brand/Brand.Module';
+import { CategoryModule } from './Modules/Category/Category.Module';
+import { ProductModule } from './Modules/Product/Product.Module';
+import { SubCategoryModule } from './Modules/SubCategory/SubCategory.Module';
 
 @Module({
   imports: [
@@ -22,6 +26,10 @@ import { S3BucketService } from './Common/Services/S3BucketService';
     AuthModules,
     UserModule,
     OrderModule,
+    BrandModule,
+    CategoryModule,
+    ProductModule,
+    SubCategoryModule,
     ConfigModule.forRoot({ envFilePath: ['.env.dev'], isGlobal: true }), //taking time
     JwtModule.register({ global: true }),
 

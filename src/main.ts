@@ -10,11 +10,11 @@ async function bootstrap() {
 
   const port = PORT;
   // console.log(process.env.PORT);
-app.useGlobalInterceptors(new ResponseInterceptor())
+  app.useGlobalInterceptors(new ResponseInterceptor());
   await app.listen(port, () => {
     console.log(`server is running on port ${port}`);
   });
   app.use(logger); //use meddleware function not class in main
-  app.useGlobalPipes(new ValidationPipe())
+  app.useGlobalPipes(new ValidationPipe({ transform: true }));
 }
 bootstrap();
