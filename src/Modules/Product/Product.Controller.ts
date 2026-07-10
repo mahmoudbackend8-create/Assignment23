@@ -13,6 +13,8 @@ import { CreateProductDTO } from './DTO/CreateProduct.DTO';
 import { S3BucketService } from 'src/Common/Services/S3BucketService';
 import { UpdateProductDTO } from './DTO/UpdateProduct.DTO';
 import { Types } from 'mongoose';
+import { User } from 'src/Common/Decorator/User.Decorator';
+import type { IHUser } from 'src/Models/UserModel';
 
 @Controller('Product')
 export class ProductController {
@@ -47,6 +49,11 @@ export class ProductController {
         path: 'Products',
       });
     }
-    return await this._productService.UpdateProduct(id,body,ImagesUpload)
+    return await this._productService.UpdateProduct(id, body, ImagesUpload);
+  }
+
+  @Patch('/wishList/:id')
+  addToWishList(@Param("id") id:Types.ObjectId, @User() user:IHUser){
+    return this._productService.addToWishList(id,user)
   }
 }

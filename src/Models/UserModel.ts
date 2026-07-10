@@ -7,7 +7,7 @@ import {
 } from 'src/Common/Enums/User.Enums';
 import { SecuiryModule } from '../Common/Services/ScurityService/SecurityModule';
 import { SecurityService } from '../Common/Services/ScurityService/SecurityService';
-
+import { Product } from './ProductModel';
 
 export interface IUser {
   UserName: string;
@@ -37,7 +37,7 @@ export class User {
   UserName!: string;
   @Prop({
     type: String,
-    required: function (this:IHUser): boolean {
+    required: function (this: IHUser): boolean {
       return this.Provider == UserProvider.System;
     },
   })
@@ -78,6 +78,8 @@ export class User {
   ConfirmEmail!: boolean;
   @Prop(Date)
   DeletedAt!: Date;
+  @Prop({ type: [{ type: Types.ObjectId, ref: Product.name }] })
+  wishList!: Types.ObjectId[];
 }
 
 const UserSchema = SchemaFactory.createForClass(User);
@@ -104,7 +106,7 @@ const UserModel = MongooseModule.forFeatureAsync([
 
       return UserSchema;
     },
-    imports:[SecuiryModule],
+    imports: [SecuiryModule],
     inject: [SecurityService],
   },
 ]);

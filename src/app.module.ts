@@ -19,6 +19,9 @@ import { BrandModule } from './Modules/Brand/Brand.Module';
 import { CategoryModule } from './Modules/Category/Category.Module';
 import { ProductModule } from './Modules/Product/Product.Module';
 import { SubCategoryModule } from './Modules/SubCategory/SubCategory.Module';
+import { CartModule } from './Modules/Cart/Cart.Module';
+import { CouponModule } from './Modules/Coupon/Coupon.Module';
+import { orderModule } from './Modules/Order/Order.Module';
 
 @Module({
   imports: [
@@ -29,7 +32,10 @@ import { SubCategoryModule } from './Modules/SubCategory/SubCategory.Module';
     BrandModule,
     CategoryModule,
     ProductModule,
+    CartModule,
     SubCategoryModule,
+    CouponModule,
+    orderModule,
     ConfigModule.forRoot({ envFilePath: ['.env.dev'], isGlobal: true }), //taking time
     JwtModule.register({ global: true }),
 

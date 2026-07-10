@@ -7,10 +7,12 @@ import { categortModel } from "src/Models/CategoryModel";
 import { subCategortModel } from "src/Models/SubCategoryModel";
 import { BrandModel } from "src/Models/BrandModel";
 import { S3BucketService } from "src/Common/Services/S3BucketService";
+import { UserRepo } from "src/Repo/User.Dbrepo";
+import UserModel from "src/Models/UserModel";
 
 @Module({
-    imports:[productModel,categortModel,subCategortModel,BrandModel],
-    providers:[ProductService,ProductRepo,S3BucketService],
+    imports:[productModel,categortModel,subCategortModel,BrandModel,UserModel],
+    providers:[ProductService,ProductRepo,S3BucketService,UserRepo],
     controllers:[ProductController],
     exports:[]
 })

@@ -12,11 +12,14 @@ import slugify from 'slugify';
 import { Types } from 'mongoose';
 import { UpdateProductDTO } from './DTO/UpdateProduct.DTO';
 import { S3BucketService } from 'src/Common/Services/S3BucketService';
+import { IHUser } from 'src/Models/UserModel';
+import { UserRepo } from 'src/Repo/User.Dbrepo';
 @Injectable()
 export class ProductService {
   constructor(
     private readonly _productRepo: ProductRepo,
     private readonly _s3BucketService: S3BucketService,
+    private readonly _userRepo: UserRepo,
   ) {}
 
   validateDiscount(discount, price: number) {
@@ -129,5 +132,26 @@ export class ProductService {
         message: 'Updated',
       },
     };
+  }
+  async addToWishList(id: Types.ObjectId, user: IHUser) {
+    const product = await this._productRepo.findById({ id: id });
+    if (!product) {
+      throw new NotFoundException('Product not found');
+    }
+    let isExist: boolean = false;
+    const productExist = await this._userRepo.findOneAndUpdate({
+      filter: { _id: user._id, wishList: { $in: [id] } },
+      update: { $pull: { wishList: id } },
+    });
+    if (!productExist) {
+      await this._userRepo.findOneAndUpdate({
+        filter: { _id: user._id },
+        update: { $addToSet: { wishList: id } },
+      });
+      isExist = true;
+    }
+    return isExist == true
+      ? { message: 'Added To WishList' }
+      : { message: 'Removed To WishList' };
   }
 }
